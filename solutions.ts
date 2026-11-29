@@ -31,7 +31,7 @@ const processInput =(a:string|number|boolean):string|number=>{
 
 
 const formatCoordinate =(a:readonly [lat:number,long:number,location:string]):string=>{
-    return `"Location:${a[2]} (${a[0]}, ${a[1]})"`
+    return `Location: ${a[2]} (${a[0]}, ${a[1]})`
 }
 
 
@@ -56,7 +56,7 @@ interface Course {
 }
 
 const getPopularCourses =(courses:Course[],minStudents:number):Course[]=>{
-     return courses.filter((course)=> course.isPublished && course.students>minStudents)
+     return courses.filter((course)=> course.isPublished && course.students>=minStudents)
 }
 
 
@@ -73,22 +73,18 @@ const pluckValues =<R,A extends keyof R>(items:R[],key:A):R[A][]=>{
 
 
 class Employee {
-    constructor(public name:string, protected baseSalary:number ){}
+    constructor(protected name:string, private baseSalary:number ){}
     getDetails(){
-        return `"Employee: ${this.name}, Base Salary: ${this.baseSalary}"`
+        return `Employee: ${this.name}, Base Salary: ${this.baseSalary}`
     }
 }
-
-
-
-
 
 class Manager extends Employee{
     constructor(name:string,baseSalary:number,private department:string){
         super(name,baseSalary)
     }
     getRoleInfo(){
-        return `"Manager of ${this.department}: ${this.name}"`
+        return `Manager of ${this.department}: ${this.name}`
     }
 }
 
