@@ -7,6 +7,8 @@ const multiplyValue =(a:number,b:number=2):number=>{
 
 
 
+
+
 const processInput =(a:string|number|boolean):string|number=>{
     if( typeof a==='string'){
         return a.trim().toLocaleLowerCase()
@@ -24,15 +26,25 @@ const processInput =(a:string|number|boolean):string|number=>{
 
 
 
+
+
+
+
 const formatCoordinate =(a:readonly [lat:number,long:number,location:string]):string=>{
     return `"Location:${a[2]} (${a[0]}, ${a[1]})"`
 }
 
 
 
+
+
+
 const concatenateArrays=<T>(...a:T[][]):T[]=>{
     return a.flat()
 }
+
+
+
 
 
 
@@ -46,6 +58,10 @@ interface Course {
 const getPopularCourses =(courses:Course[],minStudents:number):Course[]=>{
      return courses.filter((course)=> course.isPublished && course.students>minStudents)
 }
+
+
+
+
 
 
 
@@ -63,6 +79,10 @@ class Employee {
     }
 }
 
+
+
+
+
 class Manager extends Employee{
     constructor(name:string,baseSalary:number,private department:string){
         super(name,baseSalary)
@@ -71,6 +91,9 @@ class Manager extends Employee{
         return `"Manager of ${this.department}: ${this.name}"`
     }
 }
+
+
+
 
 
 const validateAgeAsync =(age:number):Promise<string>=>{
@@ -86,22 +109,3 @@ const validateAgeAsync =(age:number):Promise<string>=>{
 }
 
 
-
-
-
-
-
-async function main(){
-    try{
-        const now =await validateAgeAsync(15);
-        console.log(now);
-
-    }
-    catch (error){
-        if(error instanceof Error){
-            console.log(error.message);
-        }
-
-    }
-}
-main()
