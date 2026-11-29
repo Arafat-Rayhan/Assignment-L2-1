@@ -7,9 +7,8 @@ console.log(multiplyValue (0,0));
 
 
 
-// 22
 
-const processInput =(a:string|number|boolean)=>{
+const processInput =(a:string|number|boolean):string|number=>{
     if( typeof a==='string'){
         return a.trim().toLocaleLowerCase()
     }
@@ -23,4 +22,30 @@ const processInput =(a:string|number|boolean)=>{
     }
 }
 
-console.log(processInput(false));
+
+
+
+const formatCoordinate =(a:readonly [lat:number,long:number,location:string]):string=>{
+    return `"Location:${a[2]} (${a[0]}, ${a[1]})"`
+}
+
+
+
+const concatenateArrays=<T>(...a:T[][]):T[]=>{
+    return a.flat()
+}
+
+
+
+ 
+interface Course {
+    title:string,
+    students:number,
+    isPublished :boolean;
+}
+
+const getPopularCourses =(courses:Course[],minStudents:number):Course[]=>{
+     return courses.filter((course)=> course.isPublished && course.students>minStudents)
+}
+
+ 
